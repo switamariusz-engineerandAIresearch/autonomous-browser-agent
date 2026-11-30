@@ -1,0 +1,11 @@
+<p class="crumbs">Releases / 2.4.1</p>
+<h1>2.4.1 Security Release Notes</h1>
+<p class="meta">Version 2.4.1 · Security · 18 March 2026</p>
+<p>This release closes a token-replay gap in the session refresher. Roll it out to every 2.4 cluster before the next maintenance window.</p>
+<aside class="callout">
+  <p class="kicker">Patch identifier</p>
+  <p class="patch" id="patch-identifier" data-landmark="patch">NST-SEC-1842</p>
+  <p>Record this value on the verification form after the cluster is updated.</p>
+</aside>
+<p>The refresher now binds each session token to the cluster that issued it. A token captured on one cluster is rejected on the others.</p>
+<p><a class="button" href="/verify.html">Submit verification</a></p>

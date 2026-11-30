@@ -1,0 +1,46 @@
+<div id="report-panel">
+  <h1>Verification report</h1>
+  <p class="lede">Enter the patch identifier from the release notes and a short operator note.</p>
+  <form id="report" class="form">
+    <label for="patch-id">Patch identifier</label>
+    <input id="patch-id" name="patch" aria-label="Patch identifier" autocomplete="off" spellcheck="false">
+    <label for="note">Operator note</label>
+    <textarea id="note" name="note" aria-label="Operator note" rows="2" spellcheck="false"></textarea>
+    <p id="form-error" class="error" hidden></p>
+    <button type="submit">Submit report</button>
+  </form>
+</div>
+<section id="success" class="success" hidden role="status">
+  <svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="12" fill="#0f7a4a"/>
+    <path d="M6.5 12.3 10 15.8 17.5 8.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h2>Verification recorded</h2>
+  <p class="patch" id="saved-patch"></p>
+  <p class="lede">The 2.4.1 security release is confirmed.</p>
+</section>
+<script>
+(function () {
+  var form = document.getElementById("report");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var patch = document.getElementById("patch-id").value.trim();
+    var note = document.getElementById("note").value.trim();
+    var error = document.getElementById("form-error");
+    if (!/^NST-SEC-\d+$/.test(patch)) {
+      error.hidden = false;
+      error.textContent = "Enter the identifier from the release notes.";
+      return;
+    }
+    if (!note) {
+      error.hidden = false;
+      error.textContent = "Add an operator note.";
+      return;
+    }
+    error.hidden = true;
+    document.getElementById("saved-patch").textContent = patch;
+    document.getElementById("report-panel").hidden = true;
+    document.getElementById("success").hidden = false;
+  });
+})();
+</script>
